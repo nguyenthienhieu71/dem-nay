@@ -3,7 +3,7 @@ import { DAY, HOUR, look, see, type BodyId } from './astro';
 import { ABOUT, CITIES, DEEP, SHOWERS, type Tool } from './data';
 import { Dome, air, moonFace } from './dome';
 import { coming, night, targets, where, type Coming, type Night, type Target } from './night';
-import { current, locale, num, of, pct, setLang, t, way, type Key } from './words';
+import { current, heading, locale, num, of, pct, setLang, t, way, type Key } from './words';
 
 const $ = <T extends HTMLElement>(s: string) => document.querySelector(s) as T;
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> = {}, ...kids: (Node | string)[]) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
@@ -12,6 +12,8 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLEl
 interface Home { name: string; lat: number; lon: number; tz: string }
 const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
 const city = ([name, lat, lon, tz]: (typeof CITIES)[number]): Home => ({ name, lat, lon, tz });
+/** the list keeps Vietnamese spellings; English readers know these places without the marks */
+const cityName = (n: string) => (current() === 'vi' ? n : ({ 'Hà Nội': 'Hanoi', 'TP. Hồ Chí Minh': 'Ho Chi Minh City' }[n] ?? n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D')));
 let home = city(CITIES.find((c) => c[3] === zone) ?? CITIES[0]);
 try { const h = JSON.parse(localStorage.getItem('dem-nay') ?? 'null') as Home | null; if (h && Number.isFinite(h.lat) && Number.isFinite(h.lon) && h.tz) home = h; } catch { /* start in the first city */ }
 let off = 0, n: Night, list: Target[] = [], soon: Coming[] = [], time = Date.now(), clouds: Map<number, number> | null = null, asking: '' | 'wait' | 'fail' = '', consent = false;
@@ -154,7 +156,7 @@ function describe(x: Coming): { title: string; text: string; big: boolean; from:
 }
 function calendar(x: Coming) {
   const d = describe(x), at = (y: number) => new Date(y).toISOString().replace(/[-:]|\.\d+/g, ''), safe = (s: string) => s.replace(/[\\;,]/g, '\\$&');
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//dem-nay//VI', 'BEGIN:VEVENT', `UID:${x.kind}-${Math.round(x.t / 6e4)}@dem-nay`, `DTSTAMP:${at(Date.now())}`, `DTSTART:${at(d.from)}`, `DTEND:${at(d.to)}`, `SUMMARY:${safe(d.title)}`, `DESCRIPTION:${safe(d.text)}`, 'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', `DESCRIPTION:${safe(d.title)}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//dem-nay//EN', 'BEGIN:VEVENT', `UID:${x.kind}-${Math.round(x.t / 6e4)}@dem-nay`, `DTSTAMP:${at(Date.now())}`, `DTSTART:${at(d.from)}`, `DTEND:${at(d.to)}`, `SUMMARY:${safe(d.title)}`, `DESCRIPTION:${safe(d.text)}`, 'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', `DESCRIPTION:${safe(d.title)}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   const a = el('a', { href: URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), download: `${x.kind}-${dm(x.t).replace('/', '-')}.ics` });
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
@@ -199,11 +201,11 @@ function plan(keep = false) {
   words();
 }
 function words() {
-  document.documentElement.lang = current(); document.title = t('title');
+  document.documentElement.lang = current(); document.title = t('title'); { const [a, b] = heading(), h = $('#title'); h.firstChild!.textContent = a; h.lastElementChild!.textContent = b; }
   document.querySelectorAll<HTMLElement>('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t as Key); });
   document.querySelectorAll<HTMLElement>('[data-ta]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.ta as Key)));
   $('#lang').setAttribute('aria-label', t('lang')); $('#red').title = t('red.why'); $('#prev').setAttribute('aria-label', t('prev')); $('#next').setAttribute('aria-label', t('next'));
-  $('#place span').textContent = home.name || t('mine');
+  $('#place span').textContent = home.name ? cityName(home.name) : t('mine');
   $('#date').textContent = off === 0 ? `${t('tonight')}, ${dm(noon(0))}` : t('night', { d: `${dm(noon(off))}` });
   $('#now').hidden = !(off === 0 && Date.now() > n.from && Date.now() < n.to);
   dome.turn(dome.facing); verdict(); lists(); events(); cloudButton(); tell(); draw();
@@ -217,7 +219,7 @@ function move(h: Home) {
   if (consent) void askClouds();
 }
 const pick = $<HTMLDialogElement>('#pick');
-function fillCities() { $('#cities').replaceChildren(...CITIES.map((c) => { const b = el('button', { type: 'button' }, c[0]); if (c[0] === home.name) b.setAttribute('aria-current', 'true'); b.onclick = () => { pick.close(); move(city(c)); }; return el('li', {}, b); })); }
+function fillCities() { $('#cities').replaceChildren(...CITIES.map((c) => { const b = el('button', { type: 'button' }, cityName(c[0])); if (c[0] === home.name) b.setAttribute('aria-current', 'true'); b.onclick = () => { pick.close(); move(city(c)); }; return el('li', {}, b); })); }
 $('#place').onclick = () => { $('#here-say').textContent = ''; pick.showModal(); };
 pick.onclick = (e) => { if (e.target === pick) pick.close(); };
 $('#here').onclick = () => {

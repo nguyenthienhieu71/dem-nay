@@ -23,9 +23,11 @@ const W = {
   foot: ['Mọi vị trí được tính ngay trên máy bạn và đã đối chiếu với JPL Horizons. Chạy được khi mất mạng.', 'Every position is worked out on your own device and checked against JPL Horizons. Works offline.'],
 } satisfies Record<string, Pair>;
 export type Key = keyof typeof W;
-let lang: Lang = 'vi';
-try { const l = localStorage.getItem('lang'); lang = l === 'en' || l === 'vi' ? l : /^vi/i.test(navigator.language) ? 'vi' : 'en'; } catch { /* storage can be blocked */ }
+let lang: Lang = 'en';
+try { const l = localStorage.getItem('lang'); if (l === 'vi') lang = l; } catch { /* storage can be blocked */ }
 export const current = () => lang;
+/** the big title, in its two colours */
+export const heading = () => (lang === 'vi' ? ['Đêm ', 'Nay'] : ['To', 'night']);
 export function setLang(l: Lang) { lang = l; try { localStorage.setItem('lang', l); } catch { /* fine */ } }
 export const of = (p: readonly [string, string]) => p[lang === 'vi' ? 0 : 1];
 export const t = (k: Key, vars: Record<string, string | number> = {}) => of(W[k] as Pair).replace(/\{(\w+)\}/g, (_, n: string) => String(vars[n] ?? ''));

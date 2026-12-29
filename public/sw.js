@@ -1,5 +1,5 @@
 // Works in a field with no signal: answer from the cache at once, refresh it quietly when there is a network.
-const SHELF = 'dem-nay-1';
+const SHELF = 'dem-nay-2';
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(SHELF).then((c) => c.add('./')).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n.startsWith('dem-nay-') && n !== SHELF).map((n) => caches.delete(n)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {

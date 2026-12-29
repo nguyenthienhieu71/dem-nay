@@ -1,50 +1,49 @@
-# Đêm Nay
+# Tonight
 
-Tối nay ở chỗ bạn nhìn thấy gì trên trời, nên ra sân lúc mấy giờ và nhìn về hướng nào.
+What you can see in the sky tonight from where you are, what time to go outside, and which way to look.
 
-**[Mở trên trình duyệt](https://nguyenthienhieu71.github.io/dem-nay/)** · Cài được lên điện thoại, dùng được khi mất mạng · Tiếng Việt và English
+**[Open in your browser](https://nguyenthienhieu71.github.io/dem-nay/)** · Installs on your phone and works offline · English and Vietnamese
 
-![Bản đồ sao và danh sách nên xem tối nay ở Hà Nội](docs/1.jpg)
+![A star map and tonight's list for Hanoi](docs/1.jpg)
 
-## Có gì
+## What is in it
 
-- **Giờ trời tối hẳn**: tính cả hoàng hôn lẫn ánh trăng.
-- **Danh sách nên xem** bằng mắt thường, ống nhòm và kính thiên văn, kèm giờ đẹp nhất, hướng và độ cao.
-- **Bản đồ sao** xoay theo hướng bạn đứng. Trên điện thoại có thể xoay theo la bàn.
-- **Sắp tới**: mưa sao băng, nhật thực, nguyệt thực, các hành tinh đứng gần nhau. Bấm để lưu vào lịch.
-- **Đèn đỏ** để mắt không mất độ nhạy trong bóng tối.
+- **When it is truly dark**, counting both twilight and moonlight.
+- **A list of what to look at** with the naked eye, binoculars or a telescope, with the best time, direction and height.
+- **A star map** that turns with the way you face. On a phone it can follow the compass.
+- **Coming up**: meteor showers, solar and lunar eclipses, planets close together. Tap one to save it to your calendar.
+- **A red light** so your eyes stay used to the dark.
 
-## Riêng tư
+## Privacy
 
-Mọi phép tính chạy trên máy bạn. Chỉ khi bạn bấm **Xem mây**, trang mới gửi tọa độ đã làm tròn tới 0,1 độ (khoảng 11 km) cho [Open-Meteo](https://open-meteo.com/) để hỏi dự báo mây.
+Everything is calculated on your device. Only when you press **Check clouds** does the page send your coordinates, rounded to 0.1 degree (about 11 km), to [Open-Meteo](https://open-meteo.com/) to ask for the cloud forecast.
 
-## Tính thế nào, đúng tới đâu
+## How it is calculated, and how accurate it is
 
-| Tệp | Việc |
+| File | What it does |
 |---|---|
-| `src/astro.ts` | Vị trí Mặt Trời và Mặt Trăng (Meeus), hành tinh (Standish, JPL), pha trăng, nhật nguyệt thực |
-| `src/night.ts` | Ghép thành một đêm: khi nào tối, xem gì, lúc nào |
-| `src/dome.ts` | Vẽ bản đồ sao |
-| `src/astro.test.ts` | So với số liệu của [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) |
+| `src/astro.ts` | Positions of the Sun and Moon (Meeus) and planets (Standish, JPL), Moon phases, eclipses |
+| `src/night.ts` | Puts one night together: when it is dark, what to look at, and when |
+| `src/dome.ts` | Draws the star map |
+| `src/astro.test.ts` | Compares the results with [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) |
 
-Độ chính xác đủ để tìm bằng mắt và ống nhòm. Đừng dùng để điều khiển kính thiên văn hay dẫn đường. Giờ mọc và lặn tính cho chân trời phẳng, nên có núi hay nhà cao thì sẽ lệch. Số sao băng mỗi giờ là ước tính cho trời thật tối.
+It is accurate enough for finding things by eye or with binoculars. Do not use it to point a telescope automatically or to navigate. Rising and setting times assume a flat horizon, so hills and tall buildings will shift them. Meteor counts per hour are estimates for a really dark sky.
 
-## Chạy trên máy
+## Run it locally
 
 ```bash
 npm install
-npm run dev      # mở http://localhost:5173
+npm run dev      # opens at http://localhost:5173
 npm test
-npm run build    # ra thư mục dist, chỉ gồm tệp tĩnh
+npm run build    # writes static files to dist
 ```
 
-Cần Node 22.18 trở lên. Mỗi lần đẩy lên `main`, GitHub Actions chạy test, build rồi đưa lên GitHub Pages.
+You need Node 22.18 or newer. Every push to `main` runs the tests on GitHub Actions, builds, and deploys to GitHub Pages.
 
-## Dữ liệu
+## Data
 
-- Sao từ [HYG Database](https://github.com/astronexus/HYG-Database) v4.1, giấy phép CC BY-SA 4.0. `src/sky.json` được làm từ đây nên cũng theo giấy phép này.
-- Đường nối và tên chòm sao từ [d3-celestial](https://github.com/ofrohn/d3-celestial), giấy phép BSD 3-Clause.
-- Dự báo mây từ [Open-Meteo](https://open-meteo.com/), giấy phép CC BY 4.0.
-- Phông chữ Anybody và Be Vietnam Pro theo giấy phép SIL Open Font License.
+- Stars from the [HYG Database](https://github.com/astronexus/HYG-Database) v4.1, CC BY-SA 4.0. `src/sky.json` is made from it, so it is under the same licence.
+- Constellation lines and names from [d3-celestial](https://github.com/ofrohn/d3-celestial), BSD 3-Clause.
+- Cloud forecasts from [Open-Meteo](https://open-meteo.com/), CC BY 4.0.
 
-Mã nguồn theo giấy phép [MIT](LICENSE).
+Fonts: Anybody and Be Vietnam Pro, under the SIL Open Font License. Code: [MIT](LICENSE).
