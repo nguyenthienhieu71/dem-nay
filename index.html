@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đêm Nay</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Tối nay nhìn gì trên trời, lúc nào, hướng nào. Bản đồ sao, giờ trời tối, hành tinh, mưa sao băng và nhật nguyệt thực cho đúng chỗ bạn đứng.">
+<meta name="theme-color" content="#0a0c1c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Đêm Nay">
+<meta property="og:description" content="Tối nay nhìn gì trên trời, lúc nào, hướng nào.">
+<meta property="og:image" content="https://nguyenthienhieu71.github.io/dem-nay/og.jpg">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="manifest" href="./app.webmanifest">
+<link rel="preload" href="./fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<div id="page">
+<header>
+  <a class="mark" href="https://nguyenthienhieu71.github.io/">thiện hiếu</a>
+  <button id="red" type="button" aria-pressed="false"><i aria-hidden="true"></i><span data-t="red"></span></button>
+  <button id="lang" type="button"><span lang="vi">VI</span><span lang="en">EN</span></button>
+</header>
+<main>
+  <section class="say" aria-labelledby="title">
+    <h1 id="title" lang="vi">Đêm <span>Nay</span></h1>
+    <div class="where">
+      <button id="place" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg><span></span></button>
+      <div class="date"><button id="prev" type="button">‹</button><b id="date"></b><button id="next" type="button">›</button></div>
+    </div>
+    <p id="verdict" role="status"></p>
+    <p id="moon"></p>
+  </section>
+
+  <section class="sky">
+    <canvas id="dome" tabindex="0" role="application" data-ta="dome.aria"></canvas>
+    <div class="under"><p id="facing"></p><b id="clock"></b><button id="now" type="button" data-t="now"></button><button id="compass" type="button" data-t="compass" aria-pressed="false" hidden></button></div>
+    <p id="about" role="status"></p>
+  </section>
+
+  <section class="strip" aria-labelledby="strip-t">
+    <div class="over"><p id="strip-t" data-t="strip"></p><button id="cloud" type="button"></button></div>
+    <div class="band"><canvas id="strip" aria-hidden="true"></canvas><input id="time" type="range" data-ta="strip.aria"></div>
+  </section>
+
+  <section class="list" id="list"></section>
+  <section class="soon" aria-labelledby="soon-t"><h2 id="soon-t" data-t="soon"></h2><ol id="soon"></ol></section>
+  <footer><p data-t="foot"></p><p><a href="https://github.com/nguyenthienhieu71/dem-nay">GitHub</a></p></footer>
+</main>
+</div>
+<dialog id="pick" aria-labelledby="pick-t">
+  <form method="dialog"><h2 id="pick-t" data-t="place"></h2><button class="x" data-ta="close">×</button></form>
+  <button class="btn" id="here" type="button" data-t="here"></button>
+  <p id="here-say" role="status"></p>
+  <ul id="cities"></ul>
+  <form id="own"><label><span data-t="lat"></span><input name="lat" type="number" min="-90" max="90" step="any" required></label><label><span data-t="lon"></span><input name="lon" type="number" min="-180" max="180" step="any" required></label><button class="btn ghost" data-t="use"></button></form>
+  <p class="note" data-t="private"></p>
+</dialog>
+<div id="lamp" aria-hidden="true"></div>
+<noscript><p style="padding:24px">Trang này cần JavaScript.</p></noscript>
+</body>
+</html>
