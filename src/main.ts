@@ -156,7 +156,7 @@ function describe(x: Coming): { title: string; text: string; big: boolean; from:
 }
 function calendar(x: Coming) {
   const d = describe(x), at = (y: number) => new Date(y).toISOString().replace(/[-:]|\.\d+/g, ''), safe = (s: string) => s.replace(/[\\;,]/g, '\\$&');
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//dem-nay//EN', 'BEGIN:VEVENT', `UID:${x.kind}-${Math.round(x.t / 6e4)}@dem-nay`, `DTSTAMP:${at(Date.now())}`, `DTSTART:${at(d.from)}`, `DTEND:${at(d.to)}`, `SUMMARY:${safe(d.title)}`, `DESCRIPTION:${safe(d.text)}`, 'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', `DESCRIPTION:${safe(d.title)}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//tonight//EN', 'BEGIN:VEVENT', `UID:${x.kind}-${Math.round(x.t / 6e4)}@tonight`, `DTSTAMP:${at(Date.now())}`, `DTSTART:${at(d.from)}`, `DTEND:${at(d.to)}`, `SUMMARY:${safe(d.title)}`, `DESCRIPTION:${safe(d.text)}`, 'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', `DESCRIPTION:${safe(d.title)}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   const a = el('a', { href: URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), download: `${x.kind}-${dm(x.t).replace('/', '-')}.ics` });
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }

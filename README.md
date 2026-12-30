@@ -2,7 +2,7 @@
 
 What you can see in the sky tonight from where you are, what time to go outside, and which way to look.
 
-**[Open in your browser](https://nguyenthienhieu71.github.io/dem-nay/)** · Installs on your phone and works offline · English and Vietnamese
+**[Open in your browser](https://nguyenthienhieu71.github.io/tonight/)** · Installs on your phone and works offline · English and Vietnamese
 
 ![A star map and tonight's list for Hanoi](docs/1.jpg)
 
